@@ -1,0 +1,105 @@
+.wl-perfectum-wrap h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wl-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 16px 20px 20px;
+    margin-top: 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .07);
+}
+
+.wl-card h2 {
+    margin-top: 0;
+    padding-top: 0;
+    border-bottom: 1px solid #f0f0f1;
+    padding-bottom: 10px;
+}
+
+/* ---- Form block ---- */
+.wl-form-block {
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    background: #f9f9f9;
+    overflow: hidden;
+}
+
+.wl-form-block__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #f0f0f1;
+    border-bottom: 1px solid #c3c4c7;
+    cursor: default;
+}
+
+.wl-form-block__title {
+    font-weight: 600;
+    flex: 1;
+}
+
+.wl-form-block__body {
+    padding: 14px 18px 18px;
+}
+
+.wl-form-block__body .form-table th {
+    width: 200px;
+    padding-left: 0;
+}
+
+/* Toggle label */
+.wl-toggle {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.wl-toggle-form {
+    text-decoration: none !important;
+}
+
+.wl-toggle-form:focus {
+    box-shadow: none !important;
+}
+
+/* Field map table */
+.wl-field-map {
+    margin-top: 8px;
+    border-collapse: collapse;
+}
+
+.wl-field-map thead th {
+    background: #f0f0f1;
+    padding: 6px 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #50575e;
+}
+
+.wl-field-map tbody td {
+    padding: 5px 6px;
+    vertical-align: middle;
+}
+
+.wl-field-map tfoot td {
+    padding: 8px 6px 4px;
+}
+
+.wl-field-map input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Collapsed state */
+.wl-form-block.is-collapsed .wl-form-block__body {
+    display: none;
+}
