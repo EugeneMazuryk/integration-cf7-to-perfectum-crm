@@ -47,7 +47,7 @@
 		var $block = $( tpl );
 		// Newly added form should be expanded for editing.
 		$block.removeClass( 'is-collapsed' );
-		$block.find( '.wl-toggle-form' ).text( wlPerfectum.collapse );
+		$block.find( '.wl-toggle-form' ).text( wlPerfectum.collapse ).attr( 'aria-expanded', 'true' );
 		$formsList.append( $block );
 		bindBlock( $block );
 	} );
@@ -68,7 +68,8 @@
 	$formsList.on( 'click', '.wl-toggle-form', function () {
 		var $block = $( this ).closest( '.wl-form-block' );
 		$block.toggleClass( 'is-collapsed' );
-		$( this ).text( $block.hasClass( 'is-collapsed' ) ? wlPerfectum.expand : wlPerfectum.collapse );
+		var collapsed = $block.hasClass( 'is-collapsed' );
+		$( this ).text( collapsed ? wlPerfectum.expand : wlPerfectum.collapse ).attr( 'aria-expanded', collapsed ? 'false' : 'true' );
 	} );
 
 	// ----------------------------------------------------------------

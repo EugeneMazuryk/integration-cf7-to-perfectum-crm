@@ -18,17 +18,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! defined( 'WPCF7_VERSION' ) ) {
-	return;
-}
-
 define( 'WL_PERFECTUM_VERSION', '4.1.4' );
 define( 'WL_PERFECTUM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WL_PERFECTUM_PLUGIN_FILE', __FILE__ );
 define( 'WL_PERFECTUM_OPTION_SETTINGS', 'wl_perfectum_settings' );
 define( 'WL_PERFECTUM_OPTION_FORMS', 'wl_perfectum_forms' );
+define( 'WL_PERFECTUM_OPTION_LOG', 'wl_perfectum_log' );
 
+// Load after all plugins, so it does not depend on the plugin load order.
+add_action(
+	'plugins_loaded',
+	function () {
+		if ( ! defined( 'WPCF7_VERSION' ) ) {
+			return;
+		}
 
-require_once WL_PERFECTUM_PLUGIN_DIR . 'includes/api.php';
-require_once WL_PERFECTUM_PLUGIN_DIR . 'includes/handler.php';
-require_once WL_PERFECTUM_PLUGIN_DIR . 'includes/admin.php';
+		require_once WL_PERFECTUM_PLUGIN_DIR . 'includes/api.php';
+		require_once WL_PERFECTUM_PLUGIN_DIR . 'includes/handler.php';
+		require_once WL_PERFECTUM_PLUGIN_DIR . 'includes/admin.php';
+	}
+);

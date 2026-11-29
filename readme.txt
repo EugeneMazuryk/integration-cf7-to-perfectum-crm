@@ -62,6 +62,11 @@ Yes. If a form is not configured (or not enabled) in the admin panel, the plugin
 
 = 4.1.4 =
 * Fixed missing admin menu item with Contact Form 7 6.2+
+* Security: API key is no longer printed back into the settings form, redirects are disabled for API requests, endpoint is sanitized, warning for http:// API URL
+* New: "Recent sync errors" log on the settings page, "Settings" link on the Plugins screen
+* New: warnings for active forms without Lead Source/Status and for duplicated forms
+* Checkbox / multi-select values are sent as comma-separated text
+* Plugin data is removed on uninstall
 * Tested up to WordPress 7.2
 * Added plugin icon and banner
 

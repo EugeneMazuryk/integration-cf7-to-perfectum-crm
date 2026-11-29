@@ -27,6 +27,13 @@ function wl_perfectum_api_request( string $endpoint, array $payload ) {
 		? PERFECTUM_API_KEY
 		: ( $settings['api_key'] ?? '' );
 
+	if ( '' === trim( (string) $base_url ) || '' === trim( (string) $api_token ) ) {
+		$error = new WP_Error( 'perfectum_not_configured', 'Perfectum CRM API URL or API key is not configured.' );
+		wl_perfectum_log_error( $endpoint, $error->get_error_message() );
+
+		return $error;
+	}
+
 	$url = rtrim( $base_url, '/' ) . '/' . ltrim( $endpoint, '/' );
 
 	$response = wp_remote_post(
@@ -40,7 +47,9 @@ function wl_perfectum_api_request( string $endpoint, array $payload ) {
 			),
 			'body'        => wp_json_encode( $payload ),
 			'data_format' => 'body',
-			'timeout'     => 15,
+			'timeout'     => (int) apply_filters( 'wl_perfectum_request_timeout', 15 ),
+			// Never follow redirects: they would re-send the API key to another host.
+			'redirection' => 0,
 		)
 	);
 
@@ -49,6 +58,8 @@ function wl_perfectum_api_request( string $endpoint, array $payload ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			error_log( sprintf( '[Perfectum API] HTTP Error on %s: %s', $endpoint, $response->get_error_message() ) );
 		}
+
+		wl_perfectum_log_error( $endpoint, $response->get_error_message() );
 
 		return $response;
 	}
@@ -70,6 +81,8 @@ function wl_perfectum_api_request( string $endpoint, array $payload ) {
 		error_log( sprintf( '[Perfectum API] Failed [%d] on %s: %s', $status_code, $endpoint, $body ) );
 	}
 
+	wl_perfectum_log_error( $endpoint, 'HTTP ' . $status_code . ' ' . mb_substr( wp_strip_all_tags( $body ), 0, 200 ) );
+
 	return new WP_Error(
 		'perfectum_api_error',
 		'API Request failed with status code ' . $status_code,
@@ -78,4 +91,42 @@ function wl_perfectum_api_request( string $endpoint, array $payload ) {
 			'body'   => $body,
 		)
 	);
+}
+
+/**
+ * Stores the latest failed requests so the admin can see why a lead was not created.
+ *
+ * @param string $endpoint API endpoint.
+ * @param string $message  Short error description (no personal data).
+ */
+function wl_perfectum_log_error( string $endpoint, string $message ): void {
+	$log = get_option( WL_PERFECTUM_OPTION_LOG, array() );
+	if ( ! is_array( $log ) ) {
+		$log = array();
+	}
+
+	array_unshift(
+		$log,
+		array(
+			'time'     => time(),
+			'endpoint' => $endpoint,
+			'message'  => $message,
+		)
+	);
+
+	update_option( WL_PERFECTUM_OPTION_LOG, array_slice( $log, 0, 20 ), false );
+}
+
+/**
+ * Normalizes an API endpoint to a safe relative path like "/leads".
+ *
+ * @param string $endpoint Raw endpoint.
+ *
+ * @return string
+ */
+function wl_perfectum_sanitize_endpoint( string $endpoint ): string {
+	$endpoint = preg_replace( '#[^A-Za-z0-9_\-/]#', '', $endpoint );
+	$endpoint = '/' . trim( (string) preg_replace( '#/+#', '/', (string) $endpoint ), '/' );
+
+	return '/' === $endpoint ? '/leads' : $endpoint;
 }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 15:37+0300\n"
+"POT-Creation-Date: 2026-11-29 16:33+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,190 +17,236 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:13
+#: includes/admin.php:18
 msgid "Perfectum CRM — CF7 Sync"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:14
+#: includes/admin.php:19
 msgid "Sync with Perfectum CRM"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:47
+#: includes/admin.php:31
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:63
 msgid "Delete this form?"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:48
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:348
+#: includes/admin.php:64 includes/admin.php:456
 msgid "▸ Expand"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:49
+#: includes/admin.php:65
 msgid "▾ Collapse"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:50
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:331
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:337
+#: includes/admin.php:66 includes/admin.php:439 includes/admin.php:445
 msgid "New form"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:63
+#: includes/admin.php:79
 msgid "Access denied."
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:138
+#: includes/admin.php:85
+msgid "Error log cleared."
+msgstr ""
+
+#: includes/admin.php:112
+msgid ""
+"The API URL uses http://. The API key is sent unencrypted — use https:// if "
+"possible."
+msgstr ""
+
+#. translators: %s: form label
+#: includes/admin.php:185
+#, php-format
+msgid ""
+"Form \"%s\" is active, but Lead Source or Lead Status is empty. Perfectum "
+"CRM may reject such leads."
+msgstr ""
+
+#. translators: %s: form label
+#: includes/admin.php:197
+#, php-format
+msgid ""
+"Form \"%s\" is configured more than once. Only the first active "
+"configuration is used."
+msgstr ""
+
+#: includes/admin.php:209
 msgid "Settings saved."
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:191
+#: includes/admin.php:262
 msgid "Create Leads in Perfectum CRM from Contact Form 7"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:200
+#: includes/admin.php:271
 msgid "Global API Settings"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:210
+#. translators: %s: constant name
+#: includes/admin.php:281
 #, php-format
 msgid ""
 "<strong>%s</strong> is defined in <code>wp-config.php</code> — the URL field "
 "is ignored.<br>"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:221
+#. translators: %s: constant name
+#: includes/admin.php:292
 #, php-format
 msgid ""
 "<strong>%s</strong> is defined in <code>wp-config.php</code> — the Key field "
 "is ignored."
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:233
+#: includes/admin.php:304
 msgid "API URL"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:243
+#: includes/admin.php:314
 msgid ""
 "Base URL of the Perfectum CRM API, e.g. <code>https://perfectum.crm/api</"
 "code>"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:251
+#: includes/admin.php:322
 msgid "API Key"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:258
+#: includes/admin.php:331
 msgid "API key (create it in Settings → System → API Keys)"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:266
+#: includes/admin.php:333
+msgid "A key is saved. Leave this field empty to keep it."
+msgstr ""
+
+#: includes/admin.php:343
 msgid "Contact Form 7 Forms"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:270
+#: includes/admin.php:347
 msgid ""
 "Configure field mapping for each form. CF7 fields are the <code>name</code> "
 "attribute of the form input."
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:282
+#: includes/admin.php:359
 msgid "+ Add form"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:289
+#: includes/admin.php:367
+msgid "Recent sync errors"
+msgstr ""
+
+#: includes/admin.php:371
+msgid "Time"
+msgstr ""
+
+#: includes/admin.php:372
+msgid "Endpoint"
+msgstr ""
+
+#: includes/admin.php:373
+msgid "Error"
+msgstr ""
+
+#: includes/admin.php:388
+msgid "Clear log"
+msgstr ""
+
+#: includes/admin.php:397
 msgid "Save settings"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:327
+#. translators: %s: form ID
+#: includes/admin.php:435
 #, php-format
 msgid "ID: %s (not found)"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:342
+#: includes/admin.php:450
 msgid "Active"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:345
+#: includes/admin.php:453
 msgid "✕ Delete"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:357
+#: includes/admin.php:465
 msgid "Contact Form 7"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:362
+#: includes/admin.php:470
 msgid "— select a contact form —"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:374
+#: includes/admin.php:482
 msgid "Label (for admin)"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:379
+#: includes/admin.php:487
 msgid "E.g.: General feedback form"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:383
+#: includes/admin.php:491
 msgid "Prefix to lead name"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:387
+#: includes/admin.php:495
 msgid "Form from page"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:391
+#: includes/admin.php:499
 msgid ""
 "The page title from the form (<code>page_title</code>) will be automatically "
 "appended to this text."
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:398
+#: includes/admin.php:506
 msgid "Lead Source (Source ID)"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:405
+#: includes/admin.php:513
 msgid "ID of the lead source value <code>source</code>.<br><b>(required)</b>"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:412
+#: includes/admin.php:520
 msgid "Lead Status (Status ID)"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:419
+#: includes/admin.php:527
 msgid "ID of the lead status value <code>status</code>.<br><b>(required)</b>"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:426
-msgid "Custom field entity"
-msgstr ""
-
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:435
-msgid "Entity for custom fields (<code>custom_fields[entity][id]</code>)"
-msgstr ""
-
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:444
+#: includes/admin.php:536
 msgid "Field mapping"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:448
+#: includes/admin.php:540
 msgid "CF7 field <small>(name=\"\")</small>"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:449
+#: includes/admin.php:541
 msgid "CRM field"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:450
+#: includes/admin.php:542
 msgid "Send to custom_fields"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:451
+#: includes/admin.php:543
 msgid "Custom?"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:469
+#: includes/admin.php:561
 msgid "+ Add field"
 msgstr ""
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:510
+#: includes/admin.php:602
 msgid "Remove row"
 msgstr ""

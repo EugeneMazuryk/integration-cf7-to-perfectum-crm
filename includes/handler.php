@@ -17,6 +17,7 @@ function wl_perfectum_handle_cf7_submission( $cf7 ): void {
 
 	$form_id     = (int) $cf7->id();
 	$forms       = get_option( WL_PERFECTUM_OPTION_FORMS, array() );
+	$forms       = is_array( $forms ) ? $forms : array();
 	$form_config = null;
 
 	foreach ( $forms as $config ) {
@@ -44,7 +45,7 @@ function wl_perfectum_handle_cf7_submission( $cf7 ): void {
 	}
 
 	$posted_data = $submission->get_posted_data();
-	$endpoint    = $form_config['endpoint'] ?? '/leads';
+	$endpoint    = wl_perfectum_sanitize_endpoint( (string) ( $form_config['endpoint'] ?? '/leads' ) );
 	$field_map   = $form_config['field_map'] ?? array();
 	$static      = $form_config['static_fields'] ?? array();
 
@@ -62,11 +63,15 @@ function wl_perfectum_handle_cf7_submission( $cf7 ): void {
 
 		$value = '';
 
-		if ( 'page_title' === $cf7_field ) {
-			$value = $posted_data['page_title'] ?? '';
-		} elseif ( ! empty( $cf7_field ) ) {
+		if ( ! empty( $cf7_field ) ) {
 			$value = $posted_data[ $cf7_field ] ?? '';
 		}
+
+		// Checkboxes / multiselect arrive as arrays.
+		if ( is_array( $value ) ) {
+			$value = implode( ', ', array_map( 'strval', array_filter( $value, 'is_scalar' ) ) );
+		}
+		$value = is_string( $value ) ? trim( $value ) : $value;
 
 		if ( $is_custom ) {
 			// Custom field — store under custom_fields[leads][crm_field]

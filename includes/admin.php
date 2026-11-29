@@ -24,6 +24,15 @@ add_action( 'admin_menu', function () {
 }, 30 );
 
 // ---------------------------------------------------------------------------
+// "Settings" link on the Plugins screen
+// ---------------------------------------------------------------------------
+add_filter( 'plugin_action_links_' . plugin_basename( WL_PERFECTUM_PLUGIN_FILE ), function ( array $links ): array {
+    $url = admin_url( 'admin.php?page=wl-perfectum-crm' );
+    array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'weblorem-sync-cf7-perfectum-crm' ) . '</a>' );
+    return $links;
+} );
+
+// ---------------------------------------------------------------------------
 // Enqueue admin styles/scripts only on plugin page
 // ---------------------------------------------------------------------------
 add_action( 'admin_enqueue_scripts', function ( string $hook ) {
@@ -63,7 +72,7 @@ add_action( 'admin_enqueue_scripts', function ( string $hook ) {
 // Save handler
 // ---------------------------------------------------------------------------
 add_action( 'admin_init', function () {
-    if ( ! isset( $_POST['wl_perfectum_save'] ) ) {
+    if ( ! isset( $_POST['wl_perfectum_save'] ) && ! isset( $_POST['wl_perfectum_clear_log'] ) ) {
         return;
     }
     if ( ! current_user_can( 'manage_options' ) ) {
@@ -71,14 +80,39 @@ add_action( 'admin_init', function () {
     }
     check_admin_referer( 'wl_perfectum_save_action', 'wl_perfectum_nonce' );
 
+    if ( isset( $_POST['wl_perfectum_clear_log'] ) ) {
+        delete_option( WL_PERFECTUM_OPTION_LOG );
+        add_settings_error( 'wl_perfectum_messages', 'wl_perfectum_log_cleared', __( 'Error log cleared.', 'weblorem-sync-cf7-perfectum-crm' ), 'updated' );
+        return;
+    }
+
     // --- Global settings ---
-    $api_url_raw = isset( $_POST['api_url'] ) ? sanitize_text_field( wp_unslash( $_POST['api_url'] ) ) : '';
-    $api_key_raw = isset( $_POST['api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['api_key'] ) ) : '';
-    $settings    = array(
-            'api_url' => esc_url_raw( $api_url_raw ),
-            'api_key' => $api_key_raw,
+    $old_settings = get_option( WL_PERFECTUM_OPTION_SETTINGS, array() );
+    $api_url_raw  = isset( $_POST['api_url'] ) ? sanitize_text_field( wp_unslash( $_POST['api_url'] ) ) : '';
+    $api_key_raw  = isset( $_POST['api_key'] ) ? sanitize_text_field( wp_unslash( $_POST['api_key'] ) ) : '';
+    $api_url      = esc_url_raw( $api_url_raw, array( 'https', 'http' ) );
+
+    // The key is never printed back into the form: an empty field keeps the stored key.
+    if ( '' === $api_key_raw && ! empty( $old_settings['api_key'] ) ) {
+        $api_key_raw = $old_settings['api_key'];
+    }
+
+    update_option(
+            WL_PERFECTUM_OPTION_SETTINGS,
+            array(
+                    'api_url' => $api_url,
+                    'api_key' => $api_key_raw,
+            )
     );
-    update_option( WL_PERFECTUM_OPTION_SETTINGS, $settings );
+
+    if ( '' !== $api_url && 0 === strpos( $api_url, 'http://' ) ) {
+        add_settings_error(
+                'wl_perfectum_messages',
+                'wl_perfectum_http',
+                __( 'The API URL uses http://. The API key is sent unencrypted — use https:// if possible.', 'weblorem-sync-cf7-perfectum-crm' ),
+                'warning'
+        );
+    }
 
     // --- Forms ---
     $forms        = array();
@@ -126,7 +160,7 @@ add_action( 'admin_init', function () {
                 'form_id'             => $form_id,
                 'form_label'          => sanitize_text_field( $form_labels[ $i ] ?? '' ),
                 'enabled'             => isset( $form_enabled[ $i ] ) ? 1 : 0,
-                'endpoint'            => sanitize_text_field( $endpoints[ $i ] ?? '/leads' ),
+                'endpoint'            => wl_perfectum_sanitize_endpoint( is_string( $endpoints[ $i ] ?? null ) ? sanitize_text_field( $endpoints[ $i ] ) : '' ),
                 'display_name_prefix' => sanitize_text_field( $dn_prefixes[ $i ] ?? '' ),
                 'custom_field_entity' => sanitize_key( $cf7_entities[ $i ] ?? 'leads' ),
                 'field_map'           => $field_map,
@@ -138,6 +172,36 @@ add_action( 'admin_init', function () {
     }
 
     update_option( WL_PERFECTUM_OPTION_FORMS, $forms );
+
+    $seen_ids = array();
+    foreach ( $forms as $saved_form ) {
+        $label = $saved_form['form_label'] ?: ( '#' . $saved_form['form_id'] );
+        if ( ! empty( $saved_form['enabled'] ) && ( '' === $saved_form['static_fields']['source'] || '' === $saved_form['static_fields']['status'] ) ) {
+            add_settings_error(
+                    'wl_perfectum_messages',
+                    'wl_perfectum_missing_' . $saved_form['form_id'],
+                    sprintf(
+                    /* translators: %s: form label */
+                            __( 'Form "%s" is active, but Lead Source or Lead Status is empty. Perfectum CRM may reject such leads.', 'weblorem-sync-cf7-perfectum-crm' ),
+                            $label
+                    ),
+                    'warning'
+            );
+        }
+        if ( isset( $seen_ids[ $saved_form['form_id'] ] ) ) {
+            add_settings_error(
+                    'wl_perfectum_messages',
+                    'wl_perfectum_dup_' . $saved_form['form_id'],
+                    sprintf(
+                    /* translators: %s: form label */
+                            __( 'Form "%s" is configured more than once. Only the first active configuration is used.', 'weblorem-sync-cf7-perfectum-crm' ),
+                            $label
+                    ),
+                    'warning'
+            );
+        }
+        $seen_ids[ $saved_form['form_id'] ] = true;
+    }
 
     add_settings_error(
             'wl_perfectum_messages',
@@ -258,11 +322,17 @@ function wl_perfectum_admin_page(): void {
                             <label for="api_key"><?php esc_html_e( 'API Key', 'weblorem-sync-cf7-perfectum-crm' ); ?></label>
                         </th>
                         <td>
-                            <input type="text" id="api_key" name="api_key"
-                                   value="<?php echo esc_attr( $api_key ); ?>"
+                            <input type="password" id="api_key" name="api_key" value=""
+                                   autocomplete="new-password"
+                                   placeholder="<?php echo '' !== $api_key ? esc_attr( '••••••••' ) : ''; ?>"
                                    class="regular-text"
                                     <?php echo $const_key_defined ? 'disabled' : ''; ?>>
-                            <p class="description"><?php esc_html_e( 'API key (create it in Settings → System → API Keys)', 'weblorem-sync-cf7-perfectum-crm' ); ?></p>
+                            <p class="description">
+                                <?php esc_html_e( 'API key (create it in Settings → System → API Keys)', 'weblorem-sync-cf7-perfectum-crm' ); ?>
+                                <?php if ( '' !== $api_key ) : ?>
+                                    <br><?php esc_html_e( 'A key is saved. Leave this field empty to keep it.', 'weblorem-sync-cf7-perfectum-crm' ); ?>
+                                <?php endif; ?>
+                            </p>
                         </td>
                     </tr>
                 </table>
@@ -289,6 +359,37 @@ function wl_perfectum_admin_page(): void {
                     <?php esc_html_e( '+ Add form', 'weblorem-sync-cf7-perfectum-crm' ); ?>
                 </button>
             </div>
+
+            <?php /* ====== ERROR LOG ====== */ ?>
+            <?php $log = get_option( WL_PERFECTUM_OPTION_LOG, array() ); ?>
+            <?php if ( ! empty( $log ) && is_array( $log ) ) : ?>
+                <div class="wl-card">
+                    <h2><?php esc_html_e( 'Recent sync errors', 'weblorem-sync-cf7-perfectum-crm' ); ?></h2>
+                    <table class="widefat striped">
+                        <thead>
+                        <tr>
+                            <th><?php esc_html_e( 'Time', 'weblorem-sync-cf7-perfectum-crm' ); ?></th>
+                            <th><?php esc_html_e( 'Endpoint', 'weblorem-sync-cf7-perfectum-crm' ); ?></th>
+                            <th><?php esc_html_e( 'Error', 'weblorem-sync-cf7-perfectum-crm' ); ?></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ( $log as $entry ) : ?>
+                            <tr>
+                                <td><?php echo esc_html( wp_date( 'Y-m-d H:i:s', (int) ( $entry['time'] ?? 0 ) ) ); ?></td>
+                                <td><code><?php echo esc_html( $entry['endpoint'] ?? '' ); ?></code></td>
+                                <td><?php echo esc_html( $entry['message'] ?? '' ); ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                    <p>
+                        <button type="submit" name="wl_perfectum_clear_log" value="1" class="button button-secondary">
+                            <?php esc_html_e( 'Clear log', 'weblorem-sync-cf7-perfectum-crm' ); ?>
+                        </button>
+                    </p>
+                </div>
+            <?php endif; ?>
 
             <?php /* ====== SUBMIT ====== */ ?>
             <p class="submit">
@@ -351,7 +452,7 @@ function wl_perfectum_render_form_block( $index, array $config, array $cf7_forms
             <button type="button" class="button button-link-delete wl-remove-form">
                 <?php esc_html_e( '✕ Delete', 'weblorem-sync-cf7-perfectum-crm' ); ?>
             </button>
-            <button type="button" class="button button-link wl-toggle-form">
+            <button type="button" class="button button-link wl-toggle-form" aria-expanded="false">
                 <?php esc_html_e( '▸ Expand', 'weblorem-sync-cf7-perfectum-crm' ); ?>
             </button>
         </div>

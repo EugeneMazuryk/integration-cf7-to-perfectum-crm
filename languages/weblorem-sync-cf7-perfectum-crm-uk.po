@@ -3,9 +3,10 @@
 # This file is distributed under the same license as the plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WebLorem Sync for Contact Form 7 with Perfectum CRM 4.1.3\n"
+"Project-Id-Version: WebLorem Sync for Contact Form 7 with Perfectum CRM "
+"4.1.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-10 15:35+0300\n"
+"POT-Creation-Date: 2026-11-29 16:33+0200\n"
 "PO-Revision-Date: 2026-08-06 23:00+0300\n"
 "Last-Translator: \n"
 "Language-Team: Ukrainian\n"
@@ -18,50 +19,78 @@ msgstr ""
 "X-Generator: Manual\n"
 "X-Domain: weblorem-sync-cf7-perfectum-crm\n"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:13
+#: includes/admin.php:18
 msgid "Perfectum CRM — CF7 Sync"
 msgstr "Perfectum CRM — CF7 Sync"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:14
+#: includes/admin.php:19
 msgid "Sync with Perfectum CRM"
 msgstr "Синхронізація з Perfectum CRM"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:47
+#: includes/admin.php:31
+msgid "Settings"
+msgstr "Налаштування"
+
+#: includes/admin.php:63
 msgid "Delete this form?"
 msgstr "Видалити цю форму?"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:48
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:348
+#: includes/admin.php:64 includes/admin.php:456
 msgid "▸ Expand"
 msgstr "▸ Розгорнути"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:49
+#: includes/admin.php:65
 msgid "▾ Collapse"
 msgstr "▾ Згорнути"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:50
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:331
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:337
+#: includes/admin.php:66 includes/admin.php:439 includes/admin.php:445
 msgid "New form"
 msgstr "Нова форма"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:63
+#: includes/admin.php:79
 msgid "Access denied."
 msgstr "Доступ заборонено."
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:138
+#: includes/admin.php:85
+msgid "Error log cleared."
+msgstr "Журнал помилок очищено."
+
+#: includes/admin.php:112
+msgid ""
+"The API URL uses http://. The API key is sent unencrypted — use https:// if "
+"possible."
+msgstr "API URL використовує http://. Ключ API передається в незашифрованому вигляді — за можливості використовуйте https://."
+
+#. translators: %s: form label
+#: includes/admin.php:185
+#, php-format
+msgid ""
+"Form \"%s\" is active, but Lead Source or Lead Status is empty. Perfectum "
+"CRM may reject such leads."
+msgstr "Форма «%s» активна, але джерело або статус ліда порожні. Perfectum CRM може відхиляти такі ліди."
+
+#. translators: %s: form label
+#: includes/admin.php:197
+#, php-format
+msgid ""
+"Form \"%s\" is configured more than once. Only the first active "
+"configuration is used."
+msgstr "Форму «%s» налаштовано більше одного разу. Використовується лише перше активне налаштування."
+
+#: includes/admin.php:209
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:191
+#: includes/admin.php:262
 msgid "Create Leads in Perfectum CRM from Contact Form 7"
 msgstr "Створення лідів у Perfectum CRM з контактних форм CF7"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:200
+#: includes/admin.php:271
 msgid "Global API Settings"
 msgstr "Глобальні налаштування API"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:210
+#. translators: %s: constant name
+#: includes/admin.php:281
 #, php-format
 msgid ""
 "<strong>%s</strong> is defined in <code>wp-config.php</code> — the URL field "
@@ -70,7 +99,8 @@ msgstr ""
 "<strong>%s</strong> визначено в <code>wp-config.php</code> — поле URL "
 "ігнорується.<br>"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:221
+#. translators: %s: constant name
+#: includes/admin.php:292
 #, php-format
 msgid ""
 "<strong>%s</strong> is defined in <code>wp-config.php</code> — the Key field "
@@ -79,11 +109,11 @@ msgstr ""
 "<strong>%s</strong> визначено в <code>wp-config.php</code> — поле Key "
 "ігнорується."
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:233
+#: includes/admin.php:304
 msgid "API URL"
 msgstr "API URL"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:243
+#: includes/admin.php:314
 msgid ""
 "Base URL of the Perfectum CRM API, e.g. <code>https://perfectum.crm/api</"
 "code>"
@@ -91,19 +121,23 @@ msgstr ""
 "Базова URL-адреса Perfectum CRM API, наприклад <code>https://perfectum.crm/"
 "api</code>"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:251
+#: includes/admin.php:322
 msgid "API Key"
 msgstr "API Key"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:258
+#: includes/admin.php:331
 msgid "API key (create it in Settings → System → API Keys)"
 msgstr "Ключ API (створіть в меню Налаштування → Системні → Ключі API)"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:266
+#: includes/admin.php:333
+msgid "A key is saved. Leave this field empty to keep it."
+msgstr "Ключ збережено. Залиште поле порожнім, щоб зберегти його."
+
+#: includes/admin.php:343
 msgid "Contact Form 7 Forms"
 msgstr "Контактні форми CF7"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:270
+#: includes/admin.php:347
 msgid ""
 "Configure field mapping for each form. CF7 fields are the <code>name</code> "
 "attribute of the form input."
@@ -111,52 +145,73 @@ msgstr ""
 "Налаштуйте мапінг полів для кожної форми. Поля CF7 — це атрибут <code>name</"
 "code> інпута у формі."
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:282
+#: includes/admin.php:359
 msgid "+ Add form"
 msgstr "＋ Додати форму"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:289
+#: includes/admin.php:367
+msgid "Recent sync errors"
+msgstr "Останні помилки синхронізації"
+
+#: includes/admin.php:371
+msgid "Time"
+msgstr "Час"
+
+#: includes/admin.php:372
+msgid "Endpoint"
+msgstr "Ендпоінт"
+
+#: includes/admin.php:373
+msgid "Error"
+msgstr "Помилка"
+
+#: includes/admin.php:388
+msgid "Clear log"
+msgstr "Очистити журнал"
+
+#: includes/admin.php:397
 msgid "Save settings"
 msgstr "Зберегти налаштування"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:327
+#. translators: %s: form ID
+#: includes/admin.php:435
 #, php-format
 msgid "ID: %s (not found)"
 msgstr "ID: %s (не знайдено)"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:342
+#: includes/admin.php:450
 msgid "Active"
 msgstr "Активна"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:345
+#: includes/admin.php:453
 msgid "✕ Delete"
 msgstr "✕ Видалити"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:357
+#: includes/admin.php:465
 msgid "Contact Form 7"
 msgstr "Контактна форма CF7"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:362
+#: includes/admin.php:470
 msgid "— select a contact form —"
 msgstr "— оберіть контактну форму —"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:374
+#: includes/admin.php:482
 msgid "Label (for admin)"
 msgstr "Мітка (для адміністратора)"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:379
+#: includes/admin.php:487
 msgid "E.g.: General feedback form"
 msgstr "Наприклад: Загальна форма зворотного зв'язку"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:383
+#: includes/admin.php:491
 msgid "Prefix to lead name"
 msgstr "Префікс до назви ліда"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:387
+#: includes/admin.php:495
 msgid "Form from page"
 msgstr "Форма зі сторінки"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:391
+#: includes/admin.php:499
 msgid ""
 "The page title from the form (<code>page_title</code>) will be automatically "
 "appended to this text."
@@ -164,58 +219,57 @@ msgstr ""
 "До цього тексту буде автоматично додано назву сторінки з форми "
 "(<code>page_title</code>)."
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:398
+#: includes/admin.php:506
 msgid "Lead Source (Source ID)"
 msgstr "Джерело ліда (Source ID)"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:405
+#: includes/admin.php:513
 msgid "ID of the lead source value <code>source</code>.<br><b>(required)</b>"
 msgstr ""
 "ID значення джерела ліда <code>source</code>.<br><b>(значення обов'язкове)</"
 "b>"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:412
+#: includes/admin.php:520
 msgid "Lead Status (Status ID)"
 msgstr "Статус ліда (Status ID)"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:419
+#: includes/admin.php:527
 msgid "ID of the lead status value <code>status</code>.<br><b>(required)</b>"
 msgstr ""
 "ID значення статусу ліда <code>status</code>.<br><b>(значення обов'язкове)</"
 "b>"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:426
-msgid "Custom field entity"
-msgstr "Сутність кастомних полів"
-
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:435
-msgid "Entity for custom fields (<code>custom_fields[entity][id]</code>)"
-msgstr "Сутність для кастомних полів (<code>custom_fields[entity][id]</code>)"
-
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:444
+#: includes/admin.php:536
 msgid "Field mapping"
 msgstr "Мапінг полів"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:448
+#: includes/admin.php:540
 msgid "CF7 field <small>(name=\"\")</small>"
 msgstr "CF7 поле <small>(name=\"\")</small>"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:449
+#: includes/admin.php:541
 msgid "CRM field"
 msgstr "CRM поле"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:450
+#: includes/admin.php:542
 msgid "Send to custom_fields"
 msgstr "Передати в custom_fields"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:451
+#: includes/admin.php:543
 msgid "Custom?"
 msgstr "Custom?"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:469
+#: includes/admin.php:561
 msgid "+ Add field"
 msgstr "＋ Додати поле"
 
-#: web/app/plugins/weblorem-sync-cf7-perfectum-crm/includes/admin.php:510
+#: includes/admin.php:602
 msgid "Remove row"
 msgstr "Видалити рядок"
+
+#~ msgid "Custom field entity"
+#~ msgstr "Сутність кастомних полів"
+
+#~ msgid "Entity for custom fields (<code>custom_fields[entity][id]</code>)"
+#~ msgstr ""
+#~ "Сутність для кастомних полів (<code>custom_fields[entity][id]</code>)"
