@@ -9,23 +9,77 @@ Stable tag: 4.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Synchronizes Contact Form 7 submissions with Perfectum CRM REST API. Admin panel for field mapping included.
+Send Contact Form 7 submissions to Perfectum CRM as leads. Map form fields to CRM fields in the admin panel, no code needed.
 
 == Description ==
 
-This plugin captures form submissions from Contact Form 7 (`wpcf7_mail_sent` hook) and sends structured JSON data to Perfectum CRM API endpoints (e.g. `/leads`).
+**WebLorem Sync for Contact Form 7 with Perfectum CRM** turns every Contact Form 7 submission into a lead in your Perfectum CRM. Choose a form, map its fields to CRM fields, set the lead source and status, and the plugin sends the data to the Perfectum CRM REST API right after the email is sent.
 
-**Main features:**
+No coding is required. Developers can still extend it with a filter and `wp-config.php` constants.
 
-* **Admin panel** — map any CF7 form to CRM fields without writing code (Contact → Sync with Perfectum CRM)
-* **Field mapping** — CF7 input `name` attributes → CRM field keys
-* **Custom fields** — send values into `custom_fields[entity][id]`
-* **Static values** — set required Lead Source ID and Status ID per form
-* **display_name prefix** — automatically append page title (`page_title`) to a prefix
-* **Credentials** — configure API URL/Key in the admin UI, or override via `wp-config.php` constants
-* **Legacy filter** — still supports code-based mappers via `wl_perfectum_cf7_form_mappers`
-* **Logging** — HTTP status and responses written to `debug.log` when `WP_DEBUG` is enabled
-* **i18n** — English UI with Ukrainian translation included
+= How it works =
+
+1. A visitor submits a Contact Form 7 form.
+2. After the form email is sent, the plugin builds a JSON payload from your field mapping.
+3. The payload is sent to your Perfectum CRM API endpoint (by default `/leads`).
+4. If a request fails, the reason is shown on the settings page in the "Recent sync errors" table.
+
+= Features =
+
+* **Visual field mapping** — match CF7 field names (for example `your-name`, `your-email`, `your-phone`) to CRM field keys.
+* **Multiple forms** — configure each form separately and switch it on or off.
+* **Custom fields** — send values into the CRM custom fields of a chosen entity.
+* **Lead source and status** — set the required Source ID and Status ID per form.
+* **Lead name prefix** — add a prefix and the page title (`page_title`) to the lead name, so you can see which page the lead came from.
+* **Checkboxes and multi-selects** — several chosen values are sent as one comma-separated text.
+* **Error log** — see failed requests and their reasons in the admin panel.
+* **Secure credentials** — the API key is never shown again after saving. You can also define it in `wp-config.php`.
+* **Developer friendly** — use the `wl_perfectum_cf7_form_mappers` filter for code-based mapping, or `wl_perfectum_request_timeout` to change the request timeout.
+* **Translation ready** — English interface, Ukrainian translation included.
+
+= Requirements =
+
+* Contact Form 7
+* A Perfectum CRM account with an API key (Settings → System → API Keys)
+
+= External service =
+
+This plugin sends form data to the Perfectum CRM API at the URL that you enter in the settings. Data is sent only when a form that you have configured and activated is submitted. The data includes the form values that you have mapped, the lead source/status and, if you use it, the page title. No data is sent until you configure the plugin. See the terms and privacy policy of your Perfectum CRM provider.
+
+= Українською =
+
+**WebLorem Sync for Contact Form 7 with Perfectum CRM** перетворює кожну заявку з Contact Form 7 на лід у вашій Perfectum CRM. Оберіть форму, зіставте її поля з полями CRM, вкажіть джерело та статус ліда — і плагін одразу після відправлення листа передасть дані через REST API Perfectum CRM.
+
+Програмувати не потрібно. Розробники можуть розширювати плагін фільтром і константами в `wp-config.php`.
+
+**Як це працює**
+
+1. Відвідувач відправляє форму Contact Form 7.
+2. Після відправлення листа плагін формує JSON за вашим зіставленням полів.
+3. Дані надсилаються на ендпоінт API Perfectum CRM (за замовчуванням `/leads`).
+4. Якщо запит не вдався, причину видно на сторінці налаштувань у таблиці «Останні помилки синхронізації».
+
+**Можливості**
+
+* **Візуальне зіставлення полів** — прив'язка імен полів CF7 (наприклад, `your-name`, `your-email`, `your-phone`) до ключів полів CRM.
+* **Кілька форм** — окреме налаштування для кожної форми з можливістю вмикати й вимикати.
+* **Користувацькі поля** — передача значень у custom-поля вибраної сутності CRM.
+* **Джерело та статус ліда** — обов'язкові ID джерела й статусу для кожної форми.
+* **Префікс назви ліда** — префікс і заголовок сторінки (`page_title`) у назві ліда, щоб було видно, з якої сторінки прийшла заявка.
+* **Чекбокси та мультивибір** — кілька обраних значень передаються одним текстом через кому.
+* **Журнал помилок** — невдалі запити та їхні причини видно в адмін-панелі.
+* **Безпечне зберігання ключа** — після збереження API-ключ більше не показується. Його також можна задати в `wp-config.php`.
+* **Для розробників** — фільтр `wl_perfectum_cf7_form_mappers` для зіставлення кодом і `wl_perfectum_request_timeout` для зміни тайм-ауту запиту.
+* **Переклад** — англійський інтерфейс і готовий український переклад.
+
+**Вимоги**
+
+* Contact Form 7
+* Акаунт Perfectum CRM з API-ключем (Налаштування → Система → API-ключі)
+
+**Зовнішній сервіс**
+
+Плагін надсилає дані форм на API Perfectum CRM за адресою, яку ви вказали в налаштуваннях. Дані передаються лише тоді, коли відправляється форма, яку ви налаштували й активували: зіставлені значення полів, джерело/статус ліда та, якщо використовується, заголовок сторінки. Доки плагін не налаштовано, нічого не надсилається. Умови використання та політику конфіденційності дивіться у вашого постачальника Perfectum CRM.
 
 == Installation ==
 
