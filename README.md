@@ -2,7 +2,7 @@
 
 WordPress plugin that synchronizes **Contact Form 7** submissions with the **Perfectum CRM** REST API.
 
-**Version:** 4.1.3  
+**Version:** 4.1.4  
 **Requires:** WordPress 5.0+, PHP 7.4+, Contact Form 7  
 **License:** GPL-2.0-or-later
 

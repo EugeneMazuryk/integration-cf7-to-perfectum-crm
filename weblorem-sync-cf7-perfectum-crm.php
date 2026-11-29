@@ -3,7 +3,7 @@
 Plugin Name: WebLorem Sync for Contact Form 7 with Perfectum CRM
 Description: Synchronizes Contact Form 7 submissions with Perfectum CRM REST API. Includes admin panel for form configuration.
 Author: Eugene Mazuryk <eugen.mazuryk@gmail.com>
-Version: 4.1.3
+Version: 4.1.4
 Author URI: https://mazuryk-e.weblorem.com/
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,7 +22,7 @@ if ( ! defined( 'WPCF7_VERSION' ) ) {
 	return;
 }
 
-define( 'WL_PERFECTUM_VERSION', '4.1.3' );
+define( 'WL_PERFECTUM_VERSION', '4.1.4' );
 define( 'WL_PERFECTUM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WL_PERFECTUM_PLUGIN_FILE', __FILE__ );
 define( 'WL_PERFECTUM_OPTION_SETTINGS', 'wl_perfectum_settings' );

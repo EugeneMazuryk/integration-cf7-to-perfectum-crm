@@ -14,8 +14,14 @@ svn update -q "$SVN"
 rsync -a --delete \
   --exclude='.git' --exclude='.gitignore' --exclude='.wporg-svn' \
   --exclude='.idea' --exclude='.vscode' \
-  --exclude='README.md' --exclude='deploy-svn.sh' \
+  --exclude='README.md' --exclude='deploy-svn.sh' --exclude='.wordpress-org' \
   "$DIR/" "$SVN/trunk/"
+
+mkdir -p "$SVN/assets"
+rsync -a --delete "$DIR/.wordpress-org/" "$SVN/assets/"
+
+# The directory reads readme.txt from the Stable tag, so keep it in sync.
+[ -d "$SVN/tags/$VERSION" ] && cp "$DIR/readme.txt" "$SVN/tags/$VERSION/readme.txt"
 
 cd "$SVN"
 svn status | { grep '^?' || true; } | awk '{print $2}' | xargs -r svn add -q

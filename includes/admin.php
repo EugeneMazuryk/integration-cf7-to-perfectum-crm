@@ -8,8 +8,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Register admin menu
 // ---------------------------------------------------------------------------
 add_action( 'admin_menu', function () {
-    add_submenu_page(
-            'wpcf7',
+    global $wl_perfectum_page_hook, $admin_page_hooks;
+
+    // Contact Form 7 >= 6.2 uses 'wpcf7-dashboard' as the top-level slug, older versions use 'wpcf7'.
+    $parent = isset( $admin_page_hooks['wpcf7-dashboard'] ) ? 'wpcf7-dashboard' : 'wpcf7';
+
+    $wl_perfectum_page_hook = add_submenu_page(
+            $parent,
             __( 'Perfectum CRM — CF7 Sync', 'weblorem-sync-cf7-perfectum-crm' ),
             __( 'Sync with Perfectum CRM', 'weblorem-sync-cf7-perfectum-crm' ),
             'manage_options',
@@ -22,7 +27,9 @@ add_action( 'admin_menu', function () {
 // Enqueue admin styles/scripts only on plugin page
 // ---------------------------------------------------------------------------
 add_action( 'admin_enqueue_scripts', function ( string $hook ) {
-    if ( 'contact-form-7_page_wl-perfectum-crm' !== $hook ) {
+    global $wl_perfectum_page_hook;
+
+    if ( empty( $wl_perfectum_page_hook ) || $wl_perfectum_page_hook !== $hook ) {
         return;
     }
 

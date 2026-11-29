@@ -2,10 +2,10 @@
 Contributors: eugenemazuryk, mazuryk
 Tags: contact form 7, crm, perfectum, api, integration
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: contact-form-7
-Stable tag: 4.1.3
+Stable tag: 4.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,11 @@ Yes. If a form is not configured (or not enabled) in the admin panel, the plugin
 
 == Changelog ==
 
+= 4.1.4 =
+* Fixed missing admin menu item with Contact Form 7 6.2+
+* Tested up to WordPress 7.2
+* Added plugin icon and banner
+
 = 4.1.3 =
 * Plugin Check compliance (text domain matches slug, sanitization, escaping)
 * Fixed readme Stable tag and Tested up to
@@ -74,6 +79,9 @@ Yes. If a form is not configured (or not enabled) in the admin panel, the plugin
 * Custom fields, source/status, display_name prefix
 
 == Upgrade Notice ==
+
+= 4.1.4 =
+Fixes the missing "Sync with Perfectum CRM" menu item with Contact Form 7 6.2 and newer.
 
 = 4.1.3 =
 Recommended update for Plugin Check / security compliance and Ukrainian translation.
