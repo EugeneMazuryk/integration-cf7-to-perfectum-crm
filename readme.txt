@@ -1,9 +1,10 @@
-=== Integration CF7 to Perfectum CRM ===
-Contributors: eugenemazuryk
+=== WebLorem Sync for Contact Form 7 with Perfectum CRM ===
+Contributors: eugenemazuryk, mazuryk
 Tags: contact form 7, crm, perfectum, api, integration
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
+Requires Plugins: contact-form-7
 Stable tag: 4.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -28,7 +29,7 @@ This plugin captures form submissions from Contact Form 7 (`wpcf7_mail_sent` hoo
 
 == Installation ==
 
-1. Upload the `integration-cf7-to-perfectum-crm` folder to `/wp-content/plugins/`
+1. Upload the `weblorem-sync-cf7-perfectum-crm` folder to `/wp-content/plugins/`
 2. Activate the plugin through the **Plugins** menu in WordPress
 3. Ensure **Contact Form 7** is installed and active
 4. Go to **Contact → Sync with Perfectum CRM**

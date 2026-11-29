@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'admin_menu', function () {
     add_submenu_page(
             'wpcf7',
-            __( 'Perfectum CRM — CF7 Sync', 'integration-cf7-to-perfectum-crm' ),
-            __( 'Sync with Perfectum CRM', 'integration-cf7-to-perfectum-crm' ),
+            __( 'Perfectum CRM — CF7 Sync', 'weblorem-sync-cf7-perfectum-crm' ),
+            __( 'Sync with Perfectum CRM', 'weblorem-sync-cf7-perfectum-crm' ),
             'manage_options',
             'wl-perfectum-crm',
             'wl_perfectum_admin_page'
@@ -44,10 +44,10 @@ add_action( 'admin_enqueue_scripts', function ( string $hook ) {
             'wlPerfectum',
             array(
                     'nonce'      => wp_create_nonce( 'wl_perfectum_admin' ),
-                    'confirmDel' => __( 'Delete this form?', 'integration-cf7-to-perfectum-crm' ),
-                    'expand'     => __( '▸ Expand', 'integration-cf7-to-perfectum-crm' ),
-                    'collapse'   => __( '▾ Collapse', 'integration-cf7-to-perfectum-crm' ),
-                    'newForm'    => __( 'New form', 'integration-cf7-to-perfectum-crm' ),
+                    'confirmDel' => __( 'Delete this form?', 'weblorem-sync-cf7-perfectum-crm' ),
+                    'expand'     => __( '▸ Expand', 'weblorem-sync-cf7-perfectum-crm' ),
+                    'collapse'   => __( '▾ Collapse', 'weblorem-sync-cf7-perfectum-crm' ),
+                    'newForm'    => __( 'New form', 'weblorem-sync-cf7-perfectum-crm' ),
             )
     );
 } );
@@ -60,7 +60,7 @@ add_action( 'admin_init', function () {
         return;
     }
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_die( esc_html__( 'Access denied.', 'integration-cf7-to-perfectum-crm' ) );
+        wp_die( esc_html__( 'Access denied.', 'weblorem-sync-cf7-perfectum-crm' ) );
     }
     check_admin_referer( 'wl_perfectum_save_action', 'wl_perfectum_nonce' );
 
@@ -135,7 +135,7 @@ add_action( 'admin_init', function () {
     add_settings_error(
             'wl_perfectum_messages',
             'wl_perfectum_saved',
-            __( 'Settings saved.', 'integration-cf7-to-perfectum-crm' ),
+            __( 'Settings saved.', 'weblorem-sync-cf7-perfectum-crm' ),
             'updated'
     );
 } );
@@ -188,7 +188,7 @@ function wl_perfectum_admin_page(): void {
     <div class="wrap wl-perfectum-wrap">
         <h1>
             <span class="dashicons dashicons-rest-api"></span>
-            <?php esc_html_e( 'Create Leads in Perfectum CRM from Contact Form 7', 'integration-cf7-to-perfectum-crm' ); ?>
+            <?php esc_html_e( 'Create Leads in Perfectum CRM from Contact Form 7', 'weblorem-sync-cf7-perfectum-crm' ); ?>
         </h1>
 
         <form method="post" action="" id="wl-perfectum-form">
@@ -197,7 +197,7 @@ function wl_perfectum_admin_page(): void {
             <?php /* ====== GLOBAL SETTINGS ====== */ ?>
             <div class="wl-card">
                 <h2>
-                    <?php esc_html_e( 'Global API Settings', 'integration-cf7-to-perfectum-crm' ); ?>
+                    <?php esc_html_e( 'Global API Settings', 'weblorem-sync-cf7-perfectum-crm' ); ?>
                 </h2>
                 <?php if ( $const_url_defined || $const_key_defined ) : ?>
                     <div class="notice notice-info inline">
@@ -207,7 +207,7 @@ function wl_perfectum_admin_page(): void {
                                 echo wp_kses_post(
                                         sprintf(
                                         /* translators: %s: constant name */
-                                                __( '<strong>%s</strong> is defined in <code>wp-config.php</code> — the URL field is ignored.<br>', 'integration-cf7-to-perfectum-crm' ),
+                                                __( '<strong>%s</strong> is defined in <code>wp-config.php</code> — the URL field is ignored.<br>', 'weblorem-sync-cf7-perfectum-crm' ),
                                                 'PERFECTUM_API_URL'
                                         )
                                 );
@@ -218,7 +218,7 @@ function wl_perfectum_admin_page(): void {
                                 echo wp_kses_post(
                                         sprintf(
                                         /* translators: %s: constant name */
-                                                __( '<strong>%s</strong> is defined in <code>wp-config.php</code> — the Key field is ignored.', 'integration-cf7-to-perfectum-crm' ),
+                                                __( '<strong>%s</strong> is defined in <code>wp-config.php</code> — the Key field is ignored.', 'weblorem-sync-cf7-perfectum-crm' ),
                                                 'PERFECTUM_API_KEY'
                                         )
                                 );
@@ -230,7 +230,7 @@ function wl_perfectum_admin_page(): void {
                 <table class="form-table">
                     <tr>
                         <th>
-                            <label for="api_url"><?php esc_html_e( 'API URL', 'integration-cf7-to-perfectum-crm' ); ?></label>
+                            <label for="api_url"><?php esc_html_e( 'API URL', 'weblorem-sync-cf7-perfectum-crm' ); ?></label>
                         </th>
                         <td>
                             <input type="url" id="api_url" name="api_url"
@@ -240,7 +240,7 @@ function wl_perfectum_admin_page(): void {
                             <p class="description">
                                 <?php
                                 echo wp_kses_post(
-                                        __( 'Base URL of the Perfectum CRM API, e.g. <code>https://perfectum.crm/api</code>', 'integration-cf7-to-perfectum-crm' )
+                                        __( 'Base URL of the Perfectum CRM API, e.g. <code>https://perfectum.crm/api</code>', 'weblorem-sync-cf7-perfectum-crm' )
                                 );
                                 ?>
                             </p>
@@ -248,14 +248,14 @@ function wl_perfectum_admin_page(): void {
                     </tr>
                     <tr>
                         <th>
-                            <label for="api_key"><?php esc_html_e( 'API Key', 'integration-cf7-to-perfectum-crm' ); ?></label>
+                            <label for="api_key"><?php esc_html_e( 'API Key', 'weblorem-sync-cf7-perfectum-crm' ); ?></label>
                         </th>
                         <td>
                             <input type="text" id="api_key" name="api_key"
                                    value="<?php echo esc_attr( $api_key ); ?>"
                                    class="regular-text"
                                     <?php echo $const_key_defined ? 'disabled' : ''; ?>>
-                            <p class="description"><?php esc_html_e( 'API key (create it in Settings → System → API Keys)', 'integration-cf7-to-perfectum-crm' ); ?></p>
+                            <p class="description"><?php esc_html_e( 'API key (create it in Settings → System → API Keys)', 'weblorem-sync-cf7-perfectum-crm' ); ?></p>
                         </td>
                     </tr>
                 </table>
@@ -263,11 +263,11 @@ function wl_perfectum_admin_page(): void {
 
             <?php /* ====== FORMS LIST ====== */ ?>
             <div class="wl-card">
-                <h2><?php esc_html_e( 'Contact Form 7 Forms', 'integration-cf7-to-perfectum-crm' ); ?></h2>
+                <h2><?php esc_html_e( 'Contact Form 7 Forms', 'weblorem-sync-cf7-perfectum-crm' ); ?></h2>
                 <p class="description">
                     <?php
                     echo wp_kses_post(
-                            __( 'Configure field mapping for each form. CF7 fields are the <code>name</code> attribute of the form input.', 'integration-cf7-to-perfectum-crm' )
+                            __( 'Configure field mapping for each form. CF7 fields are the <code>name</code> attribute of the form input.', 'weblorem-sync-cf7-perfectum-crm' )
                     );
                     ?>
                 </p>
@@ -279,14 +279,14 @@ function wl_perfectum_admin_page(): void {
                 </div>
 
                 <button type="button" id="wl-add-form" class="button button-secondary" style="margin-top:12px">
-                    <?php esc_html_e( '+ Add form', 'integration-cf7-to-perfectum-crm' ); ?>
+                    <?php esc_html_e( '+ Add form', 'weblorem-sync-cf7-perfectum-crm' ); ?>
                 </button>
             </div>
 
             <?php /* ====== SUBMIT ====== */ ?>
             <p class="submit">
                 <button type="submit" name="wl_perfectum_save" class="button button-primary button-large">
-                    <?php esc_html_e( 'Save settings', 'integration-cf7-to-perfectum-crm' ); ?>
+                    <?php esc_html_e( 'Save settings', 'weblorem-sync-cf7-perfectum-crm' ); ?>
                 </button>
             </p>
         </form>
@@ -324,28 +324,28 @@ function wl_perfectum_render_form_block( $index, array $config, array $cf7_forms
     } elseif ( $form_id ) {
         $selected_title = sprintf(
         /* translators: %s: form ID */
-                __( 'ID: %s (not found)', 'integration-cf7-to-perfectum-crm' ),
+                __( 'ID: %s (not found)', 'weblorem-sync-cf7-perfectum-crm' ),
                 $form_id
         );
     } else {
-        $selected_title = __( 'New form', 'integration-cf7-to-perfectum-crm' );
+        $selected_title = __( 'New form', 'weblorem-sync-cf7-perfectum-crm' );
     }
     ?>
     <div class="wl-form-block is-collapsed" data-index="<?php echo esc_attr( $index ); ?>">
         <div class="wl-form-block__header">
 			<span class="wl-form-block__title dashicons-before dashicons-feedback">
-				<?php echo esc_html( $selected_title ?: __( 'New form', 'integration-cf7-to-perfectum-crm' ) ); ?>
+				<?php echo esc_html( $selected_title ?: __( 'New form', 'weblorem-sync-cf7-perfectum-crm' ) ); ?>
 			</span>
             <label class="wl-toggle">
                 <input type="checkbox" name="form_enabled[<?php echo esc_attr( $index ); ?>]"
                        value="1" <?php checked( $enabled ); ?>>
-                <span><?php esc_html_e( 'Active', 'integration-cf7-to-perfectum-crm' ); ?></span>
+                <span><?php esc_html_e( 'Active', 'weblorem-sync-cf7-perfectum-crm' ); ?></span>
             </label>
             <button type="button" class="button button-link-delete wl-remove-form">
-                <?php esc_html_e( '✕ Delete', 'integration-cf7-to-perfectum-crm' ); ?>
+                <?php esc_html_e( '✕ Delete', 'weblorem-sync-cf7-perfectum-crm' ); ?>
             </button>
             <button type="button" class="button button-link wl-toggle-form">
-                <?php esc_html_e( '▸ Expand', 'integration-cf7-to-perfectum-crm' ); ?>
+                <?php esc_html_e( '▸ Expand', 'weblorem-sync-cf7-perfectum-crm' ); ?>
             </button>
         </div>
 
@@ -354,12 +354,12 @@ function wl_perfectum_render_form_block( $index, array $config, array $cf7_forms
             <table class="form-table">
                 <tr>
                     <th>
-                        <?php esc_html_e( 'Contact Form 7', 'integration-cf7-to-perfectum-crm' ); ?>
+                        <?php esc_html_e( 'Contact Form 7', 'weblorem-sync-cf7-perfectum-crm' ); ?>
                     </th>
                     <td>
                         <select name="form_id[<?php echo esc_attr( $index ); ?>]"
                                 class="wl-select-form-id" required>
-                            <option value=""><?php esc_html_e( '— select a contact form —', 'integration-cf7-to-perfectum-crm' ); ?></option>
+                            <option value=""><?php esc_html_e( '— select a contact form —', 'weblorem-sync-cf7-perfectum-crm' ); ?></option>
                             <?php foreach ( $cf7_forms as $fid => $ftitle ) : ?>
                                 <option value="<?php echo esc_attr( $fid ); ?>"
                                         <?php selected( $form_id, $fid ); ?>>
@@ -371,52 +371,52 @@ function wl_perfectum_render_form_block( $index, array $config, array $cf7_forms
                 </tr>
                 <tr>
                     <th>
-                        <label><?php esc_html_e( 'Label (for admin)', 'integration-cf7-to-perfectum-crm' ); ?></label>
+                        <label><?php esc_html_e( 'Label (for admin)', 'weblorem-sync-cf7-perfectum-crm' ); ?></label>
                     </th>
                     <td>
                         <input type="text" name="form_label[<?php echo esc_attr( $index ); ?>]"
                                value="<?php echo esc_attr( $form_label ); ?>" class="regular-text"
-                               placeholder="<?php esc_attr_e( 'E.g.: General feedback form', 'integration-cf7-to-perfectum-crm' ); ?>">
+                               placeholder="<?php esc_attr_e( 'E.g.: General feedback form', 'weblorem-sync-cf7-perfectum-crm' ); ?>">
                     </td>
                 </tr>
                 <tr>
-                    <th><label><?php esc_html_e( 'Prefix to lead name', 'integration-cf7-to-perfectum-crm' ); ?></label></th>
+                    <th><label><?php esc_html_e( 'Prefix to lead name', 'weblorem-sync-cf7-perfectum-crm' ); ?></label></th>
                     <td>
                         <input type="text" name="display_name_prefix[<?php echo esc_attr( $index ); ?>]"
                                value="<?php echo esc_attr( $display_name_prefix ); ?>" class="regular-text"
-                               placeholder="<?php esc_attr_e( 'Form from page', 'integration-cf7-to-perfectum-crm' ); ?>">
+                               placeholder="<?php esc_attr_e( 'Form from page', 'weblorem-sync-cf7-perfectum-crm' ); ?>">
                         <p class="description">
                             <?php
                             echo wp_kses_post(
-                                    __( 'The page title from the form (<code>page_title</code>) will be automatically appended to this text.', 'integration-cf7-to-perfectum-crm' )
+                                    __( 'The page title from the form (<code>page_title</code>) will be automatically appended to this text.', 'weblorem-sync-cf7-perfectum-crm' )
                             );
                             ?>
                         </p>
                     </td>
                 </tr>
                 <tr>
-                    <th><?php esc_html_e( 'Lead Source (Source ID)', 'integration-cf7-to-perfectum-crm' ); ?></th>
+                    <th><?php esc_html_e( 'Lead Source (Source ID)', 'weblorem-sync-cf7-perfectum-crm' ); ?></th>
                     <td>
                         <input type="text" name="static_source[<?php echo esc_attr( $index ); ?>]"
                                value="<?php echo esc_attr( $static_source ); ?>" class="small-text">
                         <p class="description">
                             <?php
                             echo wp_kses_post(
-                                    __( 'ID of the lead source value <code>source</code>.<br><b>(required)</b>', 'integration-cf7-to-perfectum-crm' )
+                                    __( 'ID of the lead source value <code>source</code>.<br><b>(required)</b>', 'weblorem-sync-cf7-perfectum-crm' )
                             );
                             ?>
                         </p>
                     </td>
                 </tr>
                 <tr>
-                    <th><?php esc_html_e( 'Lead Status (Status ID)', 'integration-cf7-to-perfectum-crm' ); ?></th>
+                    <th><?php esc_html_e( 'Lead Status (Status ID)', 'weblorem-sync-cf7-perfectum-crm' ); ?></th>
                     <td>
                         <input type="text" name="static_status[<?php echo esc_attr( $index ); ?>]"
                                value="<?php echo esc_attr( $static_status ); ?>" class="small-text">
                         <p class="description">
                             <?php
                             echo wp_kses_post(
-                                    __( 'ID of the lead status value <code>status</code>.<br><b>(required)</b>', 'integration-cf7-to-perfectum-crm' )
+                                    __( 'ID of the lead status value <code>status</code>.<br><b>(required)</b>', 'weblorem-sync-cf7-perfectum-crm' )
                             );
                             ?>
                         </p>
@@ -425,14 +425,14 @@ function wl_perfectum_render_form_block( $index, array $config, array $cf7_forms
             </table>
 
             <?php /* Field mapping table */ ?>
-            <h3><?php esc_html_e( 'Field mapping', 'integration-cf7-to-perfectum-crm' ); ?></h3>
+            <h3><?php esc_html_e( 'Field mapping', 'weblorem-sync-cf7-perfectum-crm' ); ?></h3>
             <table class="wl-field-map widefat" data-index="<?php echo esc_attr( $index ); ?>">
                 <thead>
                 <tr>
-                    <th><?php echo wp_kses_post( __( 'CF7 field <small>(name="")</small>', 'integration-cf7-to-perfectum-crm' ) ); ?></th>
-                    <th><?php esc_html_e( 'CRM field', 'integration-cf7-to-perfectum-crm' ); ?></th>
-                    <th title="<?php esc_attr_e( 'Send to custom_fields', 'integration-cf7-to-perfectum-crm' ); ?>">
-                        <?php esc_html_e( 'Custom?', 'integration-cf7-to-perfectum-crm' ); ?>
+                    <th><?php echo wp_kses_post( __( 'CF7 field <small>(name="")</small>', 'weblorem-sync-cf7-perfectum-crm' ) ); ?></th>
+                    <th><?php esc_html_e( 'CRM field', 'weblorem-sync-cf7-perfectum-crm' ); ?></th>
+                    <th title="<?php esc_attr_e( 'Send to custom_fields', 'weblorem-sync-cf7-perfectum-crm' ); ?>">
+                        <?php esc_html_e( 'Custom?', 'weblorem-sync-cf7-perfectum-crm' ); ?>
                     </th>
                     <th></th>
                 </tr>
@@ -450,7 +450,7 @@ function wl_perfectum_render_form_block( $index, array $config, array $cf7_forms
                 <tr>
                     <td colspan="4">
                         <button type="button" class="button button-secondary wl-add-field">
-                            <?php esc_html_e( '+ Add field', 'integration-cf7-to-perfectum-crm' ); ?>
+                            <?php esc_html_e( '+ Add field', 'weblorem-sync-cf7-perfectum-crm' ); ?>
                         </button>
                     </td>
                 </tr>
@@ -491,7 +491,7 @@ function wl_perfectum_render_field_row( $form_index, $row_index, array $row ): v
                    value="1" <?php checked( $is_custom ); ?>>
         </td>
         <td>
-            <button type="button" class="button button-link-delete wl-remove-field" title="<?php esc_attr_e( 'Remove row', 'integration-cf7-to-perfectum-crm' ); ?>">✕</button>
+            <button type="button" class="button button-link-delete wl-remove-field" title="<?php esc_attr_e( 'Remove row', 'weblorem-sync-cf7-perfectum-crm' ); ?>">✕</button>
         </td>
     </tr>
     <?php
