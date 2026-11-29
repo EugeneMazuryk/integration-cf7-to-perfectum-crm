@@ -250,3 +250,19 @@ msgstr ""
 #: includes/admin.php:602
 msgid "Remove row"
 msgstr ""
+
+#. Plugin Name of the plugin
+msgid "WebLorem Sync for Contact Form 7 with Perfectum CRM"
+msgstr ""
+
+#. Description of the plugin
+msgid "Synchronizes Contact Form 7 submissions with Perfectum CRM REST API. Includes admin panel for form configuration."
+msgstr ""
+
+#. Author of the plugin
+msgid "Eugene Mazuryk <eugen.mazuryk@gmail.com>"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://mazuryk-e.weblorem.com/"
+msgstr ""

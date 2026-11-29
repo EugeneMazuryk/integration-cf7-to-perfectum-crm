@@ -273,3 +273,19 @@ msgstr "Видалити рядок"
 #~ msgid "Entity for custom fields (<code>custom_fields[entity][id]</code>)"
 #~ msgstr ""
 #~ "Сутність для кастомних полів (<code>custom_fields[entity][id]</code>)"
+
+#. Plugin Name of the plugin
+msgid "WebLorem Sync for Contact Form 7 with Perfectum CRM"
+msgstr "WebLorem Sync для Contact Form 7 з Perfectum CRM"
+
+#. Description of the plugin
+msgid "Synchronizes Contact Form 7 submissions with Perfectum CRM REST API. Includes admin panel for form configuration."
+msgstr "Синхронізує заявки Contact Form 7 з REST API Perfectum CRM. Містить адмін-панель для налаштування форм."
+
+#. Author of the plugin
+msgid "Eugene Mazuryk <eugen.mazuryk@gmail.com>"
+msgstr "Eugene Mazuryk <eugen.mazuryk@gmail.com>"
+
+#. Author URI of the plugin
+msgid "https://mazuryk-e.weblorem.com/"
+msgstr "https://mazuryk-e.weblorem.com/"
